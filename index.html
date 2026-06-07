@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Para Britany Yissé | El amor de mi vida</title>
+    
+    <!-- FAVICON: Corazón vintage + tu primera foto como ícono alternativo -->
+    <link rel="icon" type="image/png" sizes="32x32" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text x='50' y='85' font-size='85' text-anchor='middle' fill='%239b2c1d'>❤️‍🔥</text></svg>">
+    <link rel="icon" type="image/x-icon" href="https://cdn.phototourl.com/free/2026-06-07-2940964a-5d47-435e-b5e0-4c1f1a00f4b8.jpg">
+    <!-- fallback corazón en caso de que no cargue la foto -->
+    <link rel="shortcut icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text x='50' y='85' font-size='85' text-anchor='middle' fill='%23c45c2c'>🌹</text></svg>" type="image/svg+xml">
+    
+    <!-- Fuentes -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #2c1a0f;
+            background-image: radial-gradient(circle at 15% 30%, #3d2a18, #1f1408);
+            min-height: 100vh;
+            padding: 2rem 1rem;
+            font-family: 'Georgia', 'Times New Roman', 'Book Antiqua', serif;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .letter-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr minmax(300px, 800px) 1fr;
+            gap: 20px;
+            align-items: start;
+            position: relative;
+            z-index: 10;
+        }
+
+        .side-left, .side-right {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            margin-top: 80px;
+        }
+
+        .side-photo {
+            background: #fcf7ec;
+            padding: 0.5rem 0.5rem 1rem 0.5rem;
+            box-shadow: 6px 8px 18px rgba(0, 0, 0, 0.28);
+            transform: rotate(var(--rot, 0deg));
+            transition: all 0.25s ease;
+            width: 100%;
+            border-radius: 5px;
+            border: 1px solid #e5d2b2;
+        }
+
+        .side-photo:hover {
+            transform: rotate(0deg) scale(1.02);
+            z-index: 20;
+        }
+
+        .side-photo img {
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+            filter: sepia(0.25) contrast(1.08);
+            border: 1px solid #dccaa4;
+        }
+
+        .side-photo .caption {
+            font-family: 'Courier New', monospace;
+            font-size: 0.6rem;
+            text-align: center;
+            margin-top: 0.4rem;
+            color: #7b5c38;
+        }
+
+        .container {
+            position: relative;
+        }
+
+        .seal {
+            position: absolute;
+            top: -35px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 85px;
+            height: 85px;
+            background: #8b2c1d;
+            border-radius: 50%;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.6), inset 0 2px 4px rgba(255,200,100,0.6);
+            z-index: 15;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: #f3e0b0;
+            text-shadow: 1px 1px 0 #3e1509;
+            border: 2px solid #e6bc7e;
+            cursor: default;
+        }
+
+        .letter {
+            background: #fdf8ed;
+            background-image: linear-gradient(145deg, #fff6e8 0%, #fef0df 100%);
+            border-radius: 12px 12px 28px 28px;
+            box-shadow: 0 25px 40px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,250,210,0.9);
+            padding: 2.8rem 2.2rem;
+            position: relative;
+            border: 1px solid #dfc9a3;
+        }
+
+        .letter::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://www.transparenttextures.com/patterns/old-paper.png');
+            opacity: 0.28;
+            pointer-events: none;
+            border-radius: inherit;
+        }
+
+        .vintage-header {
+            text-align: center;
+            border-bottom: 1px solid #dabb84;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+        }
+
+        .vintage-header h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 4rem;
+            color: #4d2b15;
+            letter-spacing: 2px;
+            text-shadow: 1px 1px 0 #fff, 3px 3px 10px rgba(0,0,0,.15);
+            font-weight: normal;
+        }
+
+        .vintage-header p {
+            font-style: italic;
+            color: #b47c44;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        .letter-content {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            line-height: 1.9;
+            color: #2c221a;
+            text-align: justify;
+        }
+
+        .letter-content p {
+            margin-bottom: 1.2rem;
+            text-indent: 2em;
+        }
+
+        .letter-content .signature {
+            margin-top: 2rem;
+            text-align: center;
+            font-family: 'Great Vibes', cursive;
+            font-size: 1.8rem;
+            color: #7a3e1f;
+            border-top: 1px dashed #cbad7a;
+            padding-top: 1.5rem;
+            text-indent: 0;
+            line-height: 2;
+        }
+
+        .quote {
+            font-style: italic;
+            color: #996e3e;
+            margin: 1.4rem 0;
+            padding-left: 1.8rem;
+            border-left: 3px solid #e0bc86;
+            font-size: 1.15rem;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .inline-photo {
+            float: right;
+            width: 130px;
+            margin: 0 0 15px 20px;
+            background: #fcf7ec;
+            padding: 0.4rem 0.4rem 0.8rem 0.4rem;
+            box-shadow: 4px 6px 12px rgba(0,0,0,0.2);
+            transform: rotate(2deg);
+            border-radius: 4px;
+        }
+
+        .inline-photo-left {
+            float: left;
+            width: 130px;
+            margin: 0 20px 15px 0;
+            background: #fcf7ec;
+            padding: 0.4rem 0.4rem 0.8rem 0.4rem;
+            box-shadow: 4px 6px 12px rgba(0,0,0,0.2);
+            transform: rotate(-1deg);
+            border-radius: 4px;
+        }
+
+        .inline-photo img, .inline-photo-left img {
+            width: 100%;
+            height: auto;
+            filter: sepia(0.2);
+        }
+
+        .inline-photo .caption, .inline-photo-left .caption {
+            font-size: 0.55rem;
+            text-align: center;
+            margin-top: 0.3rem;
+            color: #7b5c38;
+        }
+
+        .footer-note {
+            margin-top: 2rem;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #b88753;
+            border-top: 1px solid #eedbc0;
+            padding-top: 1.2rem;
+            font-style: italic;
+        }
+
+        @media (max-width: 900px) {
+            .letter-wrapper {
+                grid-template-columns: 1fr;
+            }
+            .side-left, .side-right {
+                display: none;
+            }
+            .inline-photo, .inline-photo-left {
+                width: 100px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .letter {
+                padding: 1.5rem;
+            }
+            .vintage-header h1 {
+                font-size: 2.5rem;
+            }
+            .letter-content {
+                font-size: 1.1rem;
+            }
+            .inline-photo, .inline-photo-left {
+                width: 80px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="letter-wrapper">
+    <!-- Columna izquierda con fotos -->
+    <div class="side-left">
+        <div class="side-photo" style="--rot:-2deg;"><img src="https://cdn.phototourl.com/free/2026-06-07-2940964a-5d47-435e-b5e0-4c1f1a00f4b8.jpg" onerror="this.src='https://placehold.co/200x200/f7eedb/a87c4c?text=Te+amo'"><div class="caption">Tu sonrisa eterna</div></div>
+        <div class="side-photo" style="--rot:2deg;"><img src="https://cdn.phototourl.com/free/2026-06-07-f8d410f4-2df8-4175-b46d-b70b76ca3f68.jpg" onerror="this.src='https://placehold.co/200x200/f7eedb/a87c4c?text=Mi+luz'"><div class="caption">Mi felicidad</div></div>
+        <div class="side-photo" style="--rot:-1deg;"><img src="https://cdn.phototourl.com/free/2026-06-07-471e6f68-6d22-4637-842a-c363f9a75b29.jpg" onerror="this.src='https://placehold.co/200x200/f7eedb/a87c4c?text=Te+quiero'"><div class="caption">Siempre juntos</div></div>
+        <div class="side-photo" style="--rot:1.5deg;"><img src="https://cdn.phototourl.com/free/2026-06-07-f6140aa3-5f34-4091-b425-3fecd04a3ebe.jpg" onerror="this.src='https://placehold.co/200x200/f7eedb/a87c4c?text=Amor+eterno'"><div class="caption">Mi lugar favorito</div></div>
+        <div class="side-photo" style="--rot:-1.8deg;"><img src="https://cdn.phototourl.com/free/2026-06-07-b02e9bf9-c7d9-49b3-b0ab-63607bc572b6.jpg" onerror="this.src='https://placehold.co/200x200/f7eedb/a87c4c?text=Te+extra%C3%B1o'"><div class="caption">Tu magia única</div></div>
+        <div class="side-photo" style="--rot:0.5deg;"><img src="https://cdn.phototourl.com/free/2026-06-07-53e5bc71-d8ca-420a-8f80-c97187f86360.jpg" onerror="this.src='https://placehold.co/200x200/f7eedb/a87c4c?text=Eres+mi+hogar'"><div class="caption">A tu lado todo es mejor</div></div>
+    </div>
+
+    <!-- CARTA CENTRAL -->
+    <div class="container">
+        <div class="seal">❤️‍🔥</div>
+        <div class="letter">
+            <div class="vintage-header">
+                <h1>Para mi amada Britany Yissé</h1>
+                <p>✧ En el rumor de las hojas, con tinta y corazón ✧</p>
+            </div>
+
+            <div class="letter-content">
+                <p>Britany Yissé González Hurtado, eres el amor de mi vida. Eres esa persona que llegó para darle sentido a días que antes parecían comunes. Te extraño profundamente, extraño tus abrazos, tu voz, tu sonrisa y cada instante compartido contigo.</p>
+
+                <div class="inline-photo">
+                    <img src="https://cdn.phototourl.com/free/2026-06-07-41985c2d-7baf-4034-b74e-6237e9904b03.jpg" onerror="this.src='https://placehold.co/150x150/f7eedb/a87c4c?text=Mi+amor'">
+                    <div class="caption">Contigo todo florece</div>
+                </div>
+
+                <div class="quote">
+                    “Te quiero no por quien eres, sino por quien soy cuando estoy contigo.” — <strong>Gabriel García Márquez</strong>
+                </div>
+
+                <p>Quiero verte pronto. Quiero abrazarte fuerte y no soltarte. Quiero que salgamos a comer a ese lugar que tanto te gusta, que cocinemos juntos aunque se nos queme algo, que preparemos postres y nos riamos de lo mal que nos quedaron. Quiero ver películas contigo hasta quedarnos dormidos, jugar a cualquier cosa solo para verte reír, y llenar cada día de esos pequeños momentos que después se convierten en los mejores recuerdos.</p>
+
+                <div class="quote">
+                    “Es tan corto el amor, y es tan largo el olvido.” — <strong>Pablo Neruda</strong><br>
+                    Pero yo no te olvido ni en la distancia, Britany.
+                </div>
+
+                <div class="inline-photo-left">
+                    <img src="https://cdn.phototourl.com/free/2026-06-07-94f8c451-7ac2-4872-b2f3-43153fea45e6.jpg" onerror="this.src='https://placehold.co/150x150/f7eedb/a87c4c?text=Te+amo'">
+                    <div class="caption">Mi motivo</div>
+                </div>
+
+                <p>Sé que estos días has estado ocupada con la mudanza, y quiero que sepas que lo entiendo completamente. Lo último que deseo es añadir una preocupación más a tu vida. Mi único deseo es ser calma cuando estés cansada, apoyo cuando te sientas abrumada y amor cuando necesites recordar cuánto vales.</p>
+
+                <div class="quote">
+                    “Si te quiero es porque sos mi amor, mi cómplice y todo. Y en la calle codo a codo somos mucho más que dos.” — <strong>Mario Benedetti</strong>
+                </div>
+
+                <p>No importa la distancia ni los días ocupados que vengan. Aquí estoy, admirándote, esperándote y amándote. Porque para mí, hogar nunca ha sido un lugar, siempre has sido tú. Eres la dueña de mis sueños, la dueña de mis días, la dueña de todo lo bonito que me pasa.</p>
+
+                <div class="inline-photo">
+                    <img src="https://cdn.phototourl.com/free/2026-06-07-a6674ca5-96ac-4b3d-91b9-681c13663b0b.jpg" onerror="this.src='https://placehold.co/150x150/f7eedb/a87c4c?text=Siempre+en+mi+mente'">
+                    <div class="caption">Locamente tuyo</div>
+                </div>
+
+                <div class="quote">
+                    “Podrán cortar todas las flores, pero no podrán detener la primavera.” — <strong>Pablo Neruda</strong><br>
+                    Y tú, Britany, eres mi primavera eterna.
+                </div>
+
+                <div class="quote">
+                    “Y si la vida me da la chance, yo te juro que te busco en cada baile.” — <strong>Wos</strong>
+                </div>
+
+                <p>Gracias por existir, Britany. Gracias por tu paciencia, por tu fuerza, por permitirme amarte. Eres lo mejor que me ha pasado.</p>
+
+                <div class="signature">
+                    Con todo mi amor,<br>
+                    Britany, gracias por existir.<br>
+                    Gracias por tu paciencia.<br>
+                    Gracias por tu fuerza.<br>
+                    Gracias por permitirme amarte.<br><br>
+                    ❤️ Siempre tuyo ❤️
+                </div>
+            </div>
+
+            <div style="text-align:center; font-family:'Great Vibes',cursive; font-size:2.5rem; margin:40px 0 20px; color:#7b3f22;">
+                🌹 Cada latido es para ti 🌹
+            </div>
+
+            <div style="margin-top:30px; padding:20px; text-align:center; font-family:'Cormorant Garamond',serif; font-size:1.3rem; color:#4d2b15; border-top:1px solid #d7b57d;">
+                "No sé qué traerá el futuro, pero sí sé con quién quiero vivirlo."
+                <br><br>
+                🌹 Britany Yissé Gonzalez Hurtado 🌹
+                <br>
+                Eres el amor de mi vida.
+            </div>
+
+            <div class="footer-note">
+                “Y si mañana no sale el sol, que me queme tu calor.” — <strong>Wos</strong><br><br>
+                🌹 Gracias por permitirme amarte. Siempre tuyo. 🌹
+            </div>
+        </div>
+    </div>
+
+    <!-- Columna derecha con fotos -->
+    <div class="side-right">
+        <div class="side-photo" style="--rot:1deg;"><img src="https://cdn.phototourl.com/free/2026-06-07-31855355-c2fa-42f5-9d8c-792d49a09442.jpg" onerror="this.src='https://placehold.co/200x200/f7eedb/a87c4c?text=Nuestro+amor'"><div class="caption">Estrella mía</div></div>
+        <div class="side-photo" style="--rot:-1.2deg;"><img src="https://cdn.phototourl.com/member/2026-06-07-752df1e9-f2b6-4018-b3d2-ea4117c8bc1f.jpg" onerror="this.src='https://placehold.co/200x200/f7eedb/a87c4c?text=Te+extra%C3%B1o'"><div class="caption">Cada día sin verte</div></div>
+        <div class="side-photo" style="--rot:1.8deg;"><img src="https://cdn.phototourl.com/member/2026-06-07-88ee1b62-a612-4b26-8b8e-0ac4d6a5f226.jpg" onerror="this.src='https://placehold.co/200x200/f7eedb/a87c4c?text=Mi+amor+por+ti'"><div class="caption">Sueño despierto</div></div>
+        <div class="side-photo" style="--rot:-0.5deg;"><img src="https://cdn.phototourl.com/member/2026-06-07-c789ca6e-1ae9-47e6-b48a-2d4f6412d28c.jpg" onerror="this.src='https://placehold.co/200x200/f7eedb/a87c4c?text=Mi+Britany'"><div class="caption">Te adoro</div></div>
+        <div class="side-photo" style="--rot:2deg;"><img src="https://cdn.phototourl.com/member/2026-06-07-6666e81a-0b04-4d0d-afdb-219104f1ed3e.jpg" onerror="this.src='https://placehold.co/200x200/f7eedb/a87c4c?text=Amor+eterno'"><div class="caption">Nuestra historia</div></div>
+        <div class="side-photo" style="--rot:-1.5deg;"><img src="https://cdn.phototourl.com/free/2026-06-07-2940964a-5d47-435e-b5e0-4c1f1a00f4b8.jpg" onerror="this.src='https://placehold.co/200x200/f7eedb/a87c4c?text=Te+amo'"><div class="caption">Tu sonrisa</div></div>
+    </div>
+</div>
+
+<script>
+    // Efecto de pétalos cayendo
+    function createPetal() {
+        const petal = document.createElement("div");
+        petal.innerHTML = "🌹";
+        petal.style.position = "fixed";
+        petal.style.left = Math.random() * 100 + "vw";
+        petal.style.top = "-20px";
+        petal.style.fontSize = (Math.random() * 20 + 15) + "px";
+        petal.style.opacity = Math.random() * 0.6 + 0.2;
+        petal.style.zIndex = "999";
+        petal.style.pointerEvents = "none";
+        document.body.appendChild(petal);
+        let pos = 0;
+        const fall = setInterval(() => {
+            pos += 2;
+            petal.style.top = pos + "px";
+            petal.style.left = parseFloat(petal.style.left) + Math.sin(pos / 30) + "px";
+            if (pos > window.innerHeight) {
+                clearInterval(fall);
+                petal.remove();
+            }
+        }, 30);
+    }
+    setInterval(createPetal, 1200);
+
+    console.log("💌 Carta vintage para Britany Yissé: El amor se escribe con tiempo, nunca con prisas.");
+</script>
+</body>
+</html>
